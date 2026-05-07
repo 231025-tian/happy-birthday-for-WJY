@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>生日快乐 ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0f7ff, #ffeef4);
+            color: #333;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.85);
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: 0 8px 25px rgba(180, 200, 230, 0.2);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: #e0f0ff;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            color: #446699;
+        }
+
+        .tab.active {
+            background: #ffdce8;
+            color: #c86888;
+            transform: scale(1.05);
+        }
+
+        .page {
+            display: none;
+            animation: fade 0.5s ease;
+            line-height: 1.9;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .letter {
+            font-size: 17px;
+            white-space: pre-line;
+            padding: 20px;
+            background: rgba(224, 240, 255, 0.4);
+            border-radius: 16px;
+        }
+
+        /* 留言墙样式 */
+        .message-wall {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .msg-card {
+            background: rgba(255, 220, 232, 0.55);
+            padding: 18px;
+            border-radius: 16px;
+            box-shadow: 0 4px 10px rgba(200, 150, 180, 0.15);
+        }
+        .msg-name {
+            font-weight: bold;
+            color: #c86888;
+            margin-bottom: 8px;
+        }
+        .msg-text {
+            font-size: 15px;
+            color: #555;
+        }
+
+        .game-box {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(224, 240, 255, 0.4);
+            border-radius: 16px;
+        }
+        input {
+            padding: 12px 16px;
+            width: 220px;
+            border: 2px solid #cfe4f8;
+            border-radius: 10px;
+            margin: 12px 0;
+            font-size: 16px;
+            outline: none;
+        }
+        input:focus {
+            border-color: #ffc8da;
+        }
+        button {
+            padding: 10px 26px;
+            background: #94bfe8;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #7aa9d8;
+        }
+
+        .cake {
+            text-align: center;
+            font-size: 60px;
+            padding: 40px 0;
+            animation: bounce 1.2s infinite alternate;
+        }
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-12px); }
+        }
+
+        h2 {
+            color: #6688bb;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://docs.google.com/uc?export=download&id=1s8ZtI6t5xQ7X9kF4xQ7X9kF4xQ7X9kF4" type="audio/mpeg">
+    
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" onclick="openTab(0)">写给你的信</button>
+            <button class="tab" onclick="openTab(1)">留言墙</button>
+            <button class="tab" onclick="openTab(2)">密码游戏</button>
+            <button class="tab" onclick="openTab(3)">生日蛋糕</button>
+        </div>
+
+        <!-- 1. 写给她的信 -->
+        <div class="page active" id="page0">
+            <h2>💌 专属给你的一封信</h2>
+            <div class="letter">
+在这里填上你想对她说的心里话
+慢慢编辑，把心意都写进去就好
+            </div>
+        </div>
+
+        <!-- 2. 留言墙 新版 -->
+        <div class="page" id="page1">
+            <h2>📝 好友留言墙</h2>
+            <div class="message-wall">
+                <div class="msg-card">
+                    <div class="msg-name">朋友A</div>
+                    <div class="msg-text">生日快乐！愿你永远被温柔对待，天天开心～</div>
+                </div>
+                <div class="msg-card">
+                    <div class="msg-name">朋友B</div>
+                    <div class="msg-text">新的一岁，平安喜乐，所愿皆所得。</div>
+                </div>
+                <div class="msg-card">
+                    <div class="msg-name">朋友C</div>
+                    <div class="msg-text">愿你眼里有光，心中有爱，岁岁年年都美好。</div>
+                </div>
+                <div class="msg-card">
+                    <div class="msg-name">朋友D</div>
+                    <div class="msg-text">生日快乐呀！一直漂亮，一直幸运～</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. 密码游戏 固定1880 -->
+        <div class="page" id="page2">
+            <h2>🔐 解锁小秘密</h2>
+            <div class="game-box">
+                <p>输入专属4位密码，解锁惊喜</p>
+                <input type="text" id="pwd" placeholder="请输入密码">
+                <br>
+                <button onclick="checkPwd()">确认提交</button>
+                <p id="tip" style="margin-top:20px;font-size:17px;"></p>
+            </div>
+        </div>
+
+        <!-- 4. 生日蛋糕 -->
+        <div class="page" id="page3">
+            <h2>🎂 生日快乐 愿岁岁皆安</h2>
+            <div class="cake">
+                🎂✨🎈🎁💖
+            </div>
+            <p style="text-align:center;font-size:18px;color:#8899bb;">
+            愿你每一岁都奔走在热爱里，永远闪闪发光
+            </p>
+        </div>
+    </div>
+
+    <script>
+        let pages = document.querySelectorAll('.page');
+        let tabs = document.querySelectorAll('.tab');
+
+        function openTab(index) {
+            pages.forEach(p => p.classList.remove('active'));
+            tabs.forEach(t => t.classList.remove('active'));
+            pages[index].classList.add('active');
+            tabs[index].classList.add('active');
+        }
+
+        function checkPwd() {
+            let pwd = document.getElementById('pwd').value.trim();
+            let tip = document.getElementById('tip');
+            if (pwd === '1880') {
+                tip.innerText = '✅ 答对啦！专属惊喜已解锁～';
+                tip.style.color = '#4CAF50';
+            } else {
+                tip.innerText = '❌ 密码不对哦，再试试看～';
+                tip.style.color = '#e57373';
+            }
+        }
+
+        document.body.addEventListener('click', function(){
+            let music = document.getElementById('bgMusic');
+            if(music.paused){
+                music.play();
+            }
+        })
+    </script>
+</body>
+</html>
